@@ -1,0 +1,2 @@
+a3af71eda1f4e952fbefd9dd7ea066f6e33368c58d3d1dc3e53fef3b7bed944f  chatgpt-highlighter-1.0.2.zip
+74536b33cd3d48c145047fcd32635a25dbd046cc98cc06f91ec90701fdf5d1b6  chatgpt-highlighter-source-1.0.2.zip

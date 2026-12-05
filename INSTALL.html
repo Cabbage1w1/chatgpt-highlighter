@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>ChatGPT 对话高亮 · 安装与使用</title><style>
+*{box-sizing:border-box}body{font:16px/1.85 system-ui,"Microsoft YaHei",sans-serif;color:#28352b;background:#f8faf5;margin:0}main{max-width:800px;margin:50px auto;padding:38px;background:#fff;border:1px solid #e2e8da;border-radius:22px}h1{font-size:30px;line-height:1.3;margin:10px 0}h2{font-size:21px;margin-top:30px}p{margin:14px 0}.tag{font-size:12px;color:#607847;text-transform:uppercase;letter-spacing:2px}.intro{color:#687362}.demo{padding:22px;background:#f1f5eb;border-radius:14px;margin:25px 0}mark{background:#ffe066;color:#201a08;padding:2px 0}code{font-size:13px;background:#f2f4ef;padding:3px 6px;border-radius:4px;overflow-wrap:anywhere}li{margin:8px 0}.note{font-size:14px;color:#687362}a{color:#3a6a43}@media(max-width:840px){main{margin:15px;padding:25px}} 
+</style></head><body><main>
+<div class="tag">ChatGPT · Chrome 网页版</div><h1>对话里的重点，留下来。</h1><p class="intro">选中文字 → 右键高亮。再次打开同一聊天，自动恢复。</p>
+<div class="demo">示例：读到一句有用的话，<mark>把这一句标成黄色</mark>，以后再来时就能快速找到。</div>
+<h2>安装一次</h2><ol>
+<li>保留本说明旁边的 <code>chatgpt-highlighter</code> 文件夹，不要移动或删除。若使用 ZIP，先解压。</li>
+<li>在 Chrome 地址栏输入 <code>chrome://extensions</code>，打开扩展管理页面。</li>
+<li>打开右上角的「开发者模式」，点击「加载已解压的扩展程序」。</li>
+<li>选择解压后的 <code>chatgpt-highlighter</code> 文件夹。请选择包含 <code>manifest.json</code> 的文件夹，不是 ZIP 文件。它可以保存在任意固定位置，请不要在安装后移动或删除。</li>
+<li>回到 ChatGPT 网页，刷新页面。可在工具栏的拼图图标中固定「ChatGPT 对话高亮」。</li>
+</ol>
+<h2>已有安装：更新到 1.0.2</h2>
+<p>1.0.2 加入直接按正文选区定位的备用方式，并修正只读正文位于可编辑容器内部时被误排除的问题。若扩展文件夹里的文件已更新，不需要卸载或重新安装：在 <code>chrome://extensions</code> 找到「ChatGPT 对话高亮」，点击卡片上的圆形箭头「重新加载」，然后回到 ChatGPT 网页刷新一次。卡片上的版本号应为 <code>1.0.2</code>。仅刷新网页不会加载新版扩展脚本。</p>
+<p>如果仍无法高亮，请在刚失败的聊天页面打开 Chrome 的扩展图标，选择「ChatGPT 对话高亮」，展开「故障诊断」，点击「复制诊断信息」。报告只包含版本号、选区长度、正文数量、节点类型和错误编号等信息，不包含聊天原文、网址或消息 ID。可以将诊断报告提供给维护者以判断具体失败环节。此版本尚未确认解决所有实际页面中的问题。</p>
+<h2>怎么使用</h2><ol>
+<li>打开一个有聊天记录的对话，选中你或 ChatGPT 消息中的文字。</li>
+<li>点击鼠标右键，在「ChatGPT 对话高亮」子菜单中选择「高亮选中文字」。高亮呈黄色。</li>
+<li>取消时，在黄色文字上右键，选择「取消此处高亮」。不需要重新选中。</li>
+<li>关闭页面、刷新、在聊天间来回切换后，高亮会自动恢复。跨段落、跨消息的一次选区作为一组保存与取消。</li>
+</ol>
+<h2>保存与备份</h2>
+<p>记录按聊天 ID 和消息原文保存在当前 Chrome 配置的扩展存储中，不会因普通刷新或关闭浏览器而消失。网页重新加载正文时会重新定位。若原文被修改或重新生成，无法确定位置的记录会保留，但不会标到其他内容上。较长聊天中尚未加载的消息，需要滚动至原文后才能显示。</p>
+<p>点击扩展图标 →「导出全部备份」，可保存所有聊天的高亮。在另一台电脑安装此扩展后，使用「导入备份」合并恢复。不会自动上传到 ChatGPT 账号，也不会跨设备自动同步。</p>
+<p>卸载扩展、删除 Chrome 配置、手动清除扩展数据会使本地记录丢失，请先导出备份。较新 Chrome 默认存储容量为 10 MB，Chrome 113 为 5 MB；若保存失败，页面会提示，不会假称已保存。</p>
+<h2>适用范围</h2>
+<p>用于桌面 Chrome 113 及以上版本的 <code>chatgpt.com</code> 和旧地址 <code>chat.openai.com</code>。当前已在 Windows 的隔离浏览器测试中验证，未在 macOS 或 Linux 实测；代码使用相同的 Chrome 扩展和网页 API，按设计可跨这些桌面平台使用，不能承诺所有设备都适用。已保存聊天、GPT 聊天、分享页面按各自聊天地址识别；临时聊天和没有聊天 ID 的新聊天暂不支持。分享页面和原始聊天分别保存高亮。</p>
+<p>Windows 原生 ChatGPT 桌面应用不能加载这份 Chrome 扩展。目前没有找到能修改桌面应用聊天正文右键菜单的官方扩展接口，因此这份交付仅实现网页功能。ChatGPT 页面结构未来如有大改，可能需要更新扩展。</p>
+<p class="note">权限只有网页内右键菜单与本地存储；内容脚本只在 ChatGPT 域名运行，无统计、无外部请求。不修改原始消息或 ChatGPT 服务器上的聊天记录。</p>
+<p class="note">安装方式参考 <a href="https://developer.chrome.com/docs/extensions/get-started/tutorial/hello-world#load-unpacked">Chrome 官方说明</a>；桌面扩展接口参考 <a href="https://developers.openai.com/plugins/build/extensions">OpenAI 官方文档</a>。</p>
+</main></body></html>
